@@ -102,6 +102,7 @@ GBAFIX = $(TOOLS_DIR)/gbafix/gbafix
 PYTHON = python3
 EXTRACTOR = $(PYTHON) $(TOOLS_DIR)/extractor.py
 PREPROC = $(PYTHON) $(TOOLS_DIR)/preproc.py
+CLIPDATA = $(PYTHON) $(TOOLS_DIR)/tiled/clipdata.py
 
 # Flags
 ASFLAGS += -mcpu=arm7tdmi
@@ -184,6 +185,73 @@ ifeq ($(DEBUG),1)
 	$Q$(EXTRACTOR) -d
 endif
 	$(MAKE) -C nes_metroid extract REGION=$(REGION)
+
+.PHONY: tiledrooms
+
+ROOMS_SRC = \
+	src/data/animated_graphics_data.c \
+	src/data/animated_tiles_data.c \
+	src/data/clipdata_data.c \
+	src/data/clipdata_types.c \
+	src/data/common_pals.c \
+	src/data/default_background_data.c \
+	src/data/hatch_data.c \
+	src/data/rooms_data.c \
+	src/data/spriteset.c \
+	$(wildcard src/data/rooms/**.c) \
+	$(wildcard src/data/rooms/**/**.c) \
+	$(wildcard src/data/tilesets/**.c) \
+	$(wildcard src/data/tilesets/**/**.c)
+
+TILEDEXTRACT_SRC = \
+	tools/tiled/src/tiled_collection.c \
+	tools/tiled/src/tiled_compression.c \
+	tools/tiled/src/tiled_data.c \
+	tools/tiled/src/tiled_enum_nick.c \
+	tools/tiled/src/tiled_graphics.c \
+	tools/tiled/src/tiled_io.c \
+	tools/tiled/src/tiled_stream.c \
+	tools/tiled/src/tiled_string.c \
+	tools/tiled/src/tiled_template.c \
+	tools/tiled/src/tiled_tile_layer.c \
+	tools/tiled/src/tiledextract.c \
+	$(ROOMS_SRC)
+
+TILED_COMPILE_SRC = \
+	tools/tiled/src/compile.c \
+	tools/tiled/src/tiled_collection.c \
+	tools/tiled/src/tiled_compression.c \
+	tools/tiled/src/tiled_io.c \
+	tools/tiled/src/tiled_stream.c \
+	tools/tiled/src/tiled_string.c
+
+# FIXME Make it rebuildable when the included files changed too, see https://make.mad-scientist.net/papers/advanced-auto-dependency-generation/
+tools/tiled/tiledextract: $(TILEDEXTRACT_SRC)
+	$Q$(HOSTCC) -std=gnu23 -g -Itools/tiled/include/ -Iinclude/ -o $@ $^
+
+# FIXME Make it rebuildable when the included files changed too, see https://make.mad-scientist.net/papers/advanced-auto-dependency-generation/
+tools/tiled/compile: $(TILED_COMPILE_SRC)
+	$Q$(HOSTCC) -std=gnu23 -g -Itools/tiled/include/ -Itools/tiled/json/ -o $@ $^
+
+# FIXME Set the output directory as a parameter of tiledextract
+tiledrooms: tools/tiled/tiledextract
+	$Qtools/tiled/tiledextract
+
+# FIXME Make the conversion script take the header file as a parameter
+tiled/clipdata.tsj: include/constants/clipdata.h $(TOOLS_DIR)/tiled/clipdata.py
+	$Q$(MKDIR) tiled
+	$Q$(CLIPDATA) > $@
+
+tiled/clipdata.png: $(TOOLS_DIR)/tiled/clipdata.png
+	$Q$(MKDIR) tiled
+	$Qcp $< $@
+
+tiled/mzm.tiled-project: $(TOOLS_DIR)/tiled/mzm.tiled-project
+	$Q$(MKDIR) tiled
+	$Qcp $< $@
+
+tiled: tiledrooms tiled/clipdata.tsj tiled/clipdata.png tiled/mzm.tiled-project
+	$Qtouch $@
 
 .PHONY: clean
 clean: clean-tools tidy

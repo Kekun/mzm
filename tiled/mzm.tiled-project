@@ -1,0 +1,579 @@
+{
+    "automappingRulesFile": "",
+    "commands": [
+    ],
+    "compatibilityVersion": 1100,
+    "extensionsPath": "extensions",
+    "folders": [
+        "."
+    ],
+    "properties": [
+    ],
+    "propertyTypes": [
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 13,
+            "members": [
+                {
+                    "name": "exitX",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "exitY",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "hasEvent",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "kind",
+                    "propertyType": "ConnectionCustomKind",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "toConnectionName",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "toRoom",
+                    "type": "file",
+                    "value": ""
+                }
+            ],
+            "name": "ConnectionCustom",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
+            "id": 7,
+            "name": "ConnectionCustomKind",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "AreaConnection",
+                "NoHatch",
+                "OpenHatch",
+                "ClosedHatch",
+                "UnsetMotherShip",
+                "SetMotherShip"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 16,
+            "members": [
+                {
+                    "name": "direction",
+                    "propertyType": "HorizontalDirection",
+                    "type": "string",
+                    "value": "Leftward"
+                },
+                {
+                    "name": "hasEvent",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "hatch",
+                    "propertyType": "HatchKind",
+                    "type": "string",
+                    "value": "Normal"
+                },
+                {
+                    "name": "toConnectionName",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "toRoom",
+                    "type": "file",
+                    "value": ""
+                }
+            ],
+            "name": "ConnectionDoor",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 21,
+            "members": [
+                {
+                    "name": "direction",
+                    "propertyType": "VerticalDirection",
+                    "type": "string",
+                    "value": "Upward"
+                },
+                {
+                    "name": "hasEvent",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "toConnectionName",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "toRoom",
+                    "type": "file",
+                    "value": ""
+                }
+            ],
+            "name": "ConnectionElevator",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 15,
+            "members": [
+                {
+                    "name": "direction",
+                    "propertyType": "HorizontalDirection",
+                    "type": "string",
+                    "value": "Leftward"
+                },
+                {
+                    "name": "hasEvent",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "toConnectionName",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "toRoom",
+                    "type": "file",
+                    "value": ""
+                }
+            ],
+            "name": "ConnectionGate",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 18,
+            "members": [
+                {
+                    "name": "direction",
+                    "propertyType": "HorizontalDirection",
+                    "type": "string",
+                    "value": "Leftward"
+                },
+                {
+                    "name": "hasEvent",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "toConnectionName",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "toRoom",
+                    "type": "file",
+                    "value": ""
+                }
+            ],
+            "name": "ConnectionPath",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 25,
+            "members": [
+                {
+                    "name": "direction",
+                    "propertyType": "VerticalDirection",
+                    "type": "string",
+                    "value": "Upward"
+                },
+                {
+                    "name": "hasEvent",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "toConnectionName",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "toRoom",
+                    "type": "file",
+                    "value": ""
+                }
+            ],
+            "name": "ConnectionShaft",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
+            "color": "#ff3584e4",
+            "drawFill": true,
+            "id": 9,
+            "members": [
+                {
+                    "name": "door",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "room",
+                    "type": "file",
+                    "value": ""
+                }
+            ],
+            "name": "DoorDestination",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
+            "id": 27,
+            "name": "HatchKind",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "Normal",
+                "Locked",
+                "Missile",
+                "SuperMissile",
+                "PowerBomb"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "id": 26,
+            "name": "HorizontalDirection",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "Leftward",
+                "Rightward"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "id": 5,
+            "name": "Music",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "Brinstar"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "id": 10,
+            "name": "Object",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "unused0",
+                "unused1",
+                "unused2",
+                "unused3",
+                "unused4",
+                "unused5",
+                "unused6",
+                "unused7",
+                "unused8",
+                "unused9",
+                "unused10",
+                "unused11",
+                "unused12",
+                "unused13",
+                "unused14",
+                "unused15",
+                "unused16",
+                "message_banner",
+                "zoomer_yellow",
+                "zoomer_red",
+                "zeela",
+                "zeela_red",
+                "ripper_brown",
+                "ripper_purple",
+                "zeb",
+                "zeb_blue",
+                "large_energy_drop",
+                "small_energy_drop",
+                "missile_drop",
+                "super_missile_drop",
+                "power_bomb_drop",
+                "skree_green",
+                "skree_blue",
+                "morph_ball",
+                "chozo_statue_long_hint",
+                "chozo_statue_long",
+                "chozo_statue_ice_hint",
+                "chozo_statue_ice",
+                "chozo_statue_wave_hint",
+                "chozo_statue_wave",
+                "chozo_statue_bomb_hint",
+                "chozo_statue_bomb",
+                "chozo_statue_speedbooster_hint",
+                "chozo_statue_speedbooster",
+                "chozo_statue_high_jump_hint",
+                "chozo_statue_high_jump",
+                "chozo_statue_screw_hint",
+                "chozo_statue_screw",
+                "chozo_statue_varia_hint",
+                "chozo_statue_varia",
+                "sova_purple",
+                "sova_orange",
+                "multiviola",
+                "multiple_large_energy",
+                "geruta_red",
+                "geruta_green",
+                "squeept",
+                "squeept_unused",
+                "map_station",
+                "dragon",
+                "dragon_unused",
+                "zipline",
+                "zipline_button",
+                "reo_green_wings",
+                "reo_purple_wings",
+                "gunship",
+                "deorem_first_location",
+                "deorem_second_location",
+                "charge_beam",
+                "skultera",
+                "dessgeega",
+                "dessgeega_after_long_beam",
+                "waver",
+                "waver_unused",
+                "mellow",
+                "hive",
+                "power_grip",
+                "imago_larva_right",
+                "morph_ball_launcher",
+                "imago_cocoon",
+                "elevator_pad",
+                "space_pirate",
+                "space_pirate_waiting1",
+                "space_pirate_waiting2",
+                "space_pirate_waiting3",
+                "space_pirate2",
+                "gamet_blue_single",
+                "gamet_red_single",
+                "chozo_statue_gravity",
+                "chozo_statue_space_jump",
+                "security_gate_default_open",
+                "zebbo_green",
+                "zebbo_yellow",
+                "worker_robot",
+                "parasite_multiple",
+                "parasite",
+                "piston",
+                "ridley",
+                "security_gate_default_closed",
+                "zipline_generator",
+                "metroid",
+                "frozen_metroid",
+                "rinka_orange",
+                "polyp",
+                "viola_blue",
+                "viola_orange",
+                "geron_norfair",
+                "holtz",
+                "gekitai_machine",
+                "ruins_test",
+                "save_platform",
+                "kraid",
+                "imago_cocoon_after_fight",
+                "ripperii",
+                "mella",
+                "atomic",
+                "area_banner",
+                "mother_brain",
+                "fake_power_bomb_event_trigger",
+                "acid_worm",
+                "escape_ship",
+                "sidehopper",
+                "geega",
+                "geega_white",
+                "rinka_mother_brain",
+                "zebetite_one_and_three",
+                "cannon",
+                "imago_larva_right_side",
+                "tangle_vine_tall",
+                "tangle_vine_medium",
+                "tangle_vine_curved",
+                "tangle_vine_short",
+                "mellow_swarm",
+                "mellow_swarm_health_based",
+                "imago",
+                "zebetite_two_and_four",
+                "cannon2",
+                "cannon3",
+                "crocomire",
+                "imago_larva_left",
+                "geron_brinstar_room_15",
+                "geron_brinstar_room_1c",
+                "geron_varia1",
+                "geron_varia2",
+                "geron_varia3",
+                "glass_tube",
+                "save_platform_chozodia",
+                "baristute",
+                "chozo_statue_plasma_beam",
+                "kraid_elevator_statue",
+                "ridley_elevator_statue",
+                "rising_chozo_pillar",
+                "security_laser_vertical",
+                "security_laser_horizontal",
+                "security_laser_vertical2",
+                "security_laser_horizontal2",
+                "lock_unlock_metroid_doors_unused",
+                "gamet_blue_leader",
+                "gamet_blue_follower",
+                "geega_leader",
+                "geega_follower",
+                "zebbo_green_leader",
+                "zebbo_green_follower",
+                "kraid_statue",
+                "ridley_statue",
+                "rinka_green",
+                "searchlight_eye",
+                "searchlight_eye2",
+                "steam_large",
+                "steam_small",
+                "plasma_beam_block",
+                "gravity_suit_block",
+                "space_jump_block",
+                "gadora_kraid",
+                "gadora_ridley",
+                "searchlight",
+                "searchlight2",
+                "searchlight3",
+                "searchlight4",
+                "maybe_searchlight_trigger",
+                "discovered_imago_passage_event_trigger",
+                "fake_power_bomb",
+                "space_pirate_carrying_power_bomb",
+                "tangle_vine_red_garuta",
+                "tangle_vine_geruta",
+                "tangle_vine_larva_right",
+                "tangle_vine_larva_left",
+                "water_drop",
+                "falling_chozo_pillar",
+                "mecha_ridley",
+                "explosion_zebes_escape",
+                "steam_large_diagonal_up",
+                "steam_small_diagonal_up",
+                "steam_large_diagonal_down",
+                "steam_small_diagonal_down",
+                "baristute_kraid_upper",
+                "escape_gate1",
+                "escape_gate2",
+                "black_space_pirate",
+                "escape_ship_space_pirate",
+                "baristute_kraid_lower",
+                "rinka_mother_brain2",
+                "rinka_mother_brain3",
+                "rinka_mother_brain4",
+                "rinka_mother_brain5",
+                "rinka_mother_brain6"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": false,
+            "id": 4,
+            "members": [
+                {
+                    "name": "music",
+                    "propertyType": "Music",
+                    "type": "string",
+                    "value": "Brinstar"
+                }
+            ],
+            "name": "Room",
+            "type": "class",
+            "useAs": [
+                "map",
+                "project"
+            ]
+        },
+        {
+            "color": "#fff6d32d",
+            "drawFill": true,
+            "id": 1,
+            "members": [
+            ],
+            "name": "Scroll",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffff7800",
+            "drawFill": true,
+            "id": 3,
+            "members": [
+            ],
+            "name": "ScrollExtension",
+            "type": "class",
+            "useAs": [
+                "property",
+                "object",
+                "project"
+            ]
+        },
+        {
+            "id": 24,
+            "name": "VerticalDirection",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "Upward",
+                "Downward"
+            ],
+            "valuesAsFlags": false
+        }
+    ]
+}
