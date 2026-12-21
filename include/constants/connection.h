@@ -35,16 +35,16 @@ MAKE_ENUM(u8, DoorType) {
     DOOR_TYPE_NONE,
     DOOR_TYPE_AREA_CONNECTION,
     DOOR_TYPE_NO_HATCH,
-    DOOR_TYPE_OPEN_HATCH,
+    DOOR_TYPE_OPEN_HATCH, // Used only in Ridley 3 and Chozodia 46, the code treats it just like DOOR_TYPE_CLOSED_HATCH, leftover from Fusion.
     DOOR_TYPE_CLOSED_HATCH,
     DOOR_TYPE_REMOVE_MOTHER_SHIP,
     DOOR_TYPE_SET_MOTHER_SHIP,
 
     DOOR_TYPE_NO_FLAGS = (1 << 4) - 1,
 
-    DOOR_TYPE_NORMAL = 1 << 4,
+    DOOR_TYPE_NORMAL = 1 << 4, // Set but never read
     DOOR_TYPE_LOAD_EVENT_BASED_ROOM = 1 << 5,
-    DOOR_TYPE_DISPLAYS_ROOM_LOCATION = 1 << 6
+    DOOR_TYPE_DISPLAYS_ROOM_LOCATION = 1 << 6 // Set but never read
 };
 
 MAKE_ENUM(u8, HatchType) {
